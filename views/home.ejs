@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Trang chủ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Khung bao quanh toàn bộ nội dung */
+    .main-card {
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 30px;
+      background-color: #fdfdfd;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Bảng trong khung */
+    .table th, .table td {
+      vertical-align: middle;
+    }
+
+    /* Tiêu đề */
+    h1, h2 {
+      color: #333;
+    }
+
+    /* Khoảng cách nút */
+    .btn + .btn {
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body class="container mt-5">
+
+  <div class="main-card">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Trang chủ</h1>
+      <a href="/auth/logout" class="btn btn-outline-secondary">Logout</a>
+    </div>
+
+    <!-- Nhà cung cấp -->
+    <div class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2>Nhà cung cấp</h2>
+        <a href="/suppliers/create" class="btn btn-primary">+ Thêm nhà cung cấp</a>
+      </div>
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Tên</th>
+            <th>Địa chỉ</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% suppliers.forEach(s => { %>
+            <tr>
+              <td><%= s.name %></td>
+              <td><%= s.address %></td>
+              <td><%= s.phone %></td>
+              <td>
+                <a href="/suppliers/edit/<%= s._id %>" class="btn btn-warning btn-sm">Sửa</a>
+                <a href="/suppliers/delete/<%= s._id %>" class="btn btn-danger btn-sm">Xóa</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sản phẩm -->
+    <div class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2>Sản phẩm</h2>
+        <a href="/products/create" class="btn btn-primary">+ Thêm sản phẩm</a>
+      </div>
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Nhà cung cấp</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(p => { %>
+            <tr>
+              <td><%= p.name %></td>
+              <td><%= p.prices %></td>
+              <td><%= p.number %></td>
+              <td><%= p.supplierId ? p.supplierId.name : '' %></td>
+              <td>
+                <a href="/products/edit/<%= p._id %>" class="btn btn-warning btn-sm">Sửa</a>
+                <a href="/products/delete/<%= p._id %>" class="btn btn-danger btn-sm">Xóa</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+  </div> <!-- end main-card -->
+
+</body>
+</html>
